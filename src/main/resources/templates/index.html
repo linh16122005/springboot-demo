@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Quản Lý Sinh Viên | AdminLTE 3</title>
+
+    <!-- Google Font: Source Sans Pro -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <!-- Theme style (AdminLTE) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/css/adminlte.min.css">
+    <style>
+        .action-btns button {
+            margin-right: 5px;
+        }
+    </style>
+</head>
+<body class="hold-transition sidebar-mini">
+<div class="wrapper">
+
+    <!-- Navbar -->
+    <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+        <ul class="navbar-nav">
+            <li class="nav-item">
+                <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+            </li>
+            <li class="nav-item d-none d-sm-inline-block">
+                <a href="#" class="nav-link">Trang chủ</a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Main Sidebar Container -->
+    <aside class="main-sidebar sidebar-dark-primary elevation-4">
+        <!-- Brand Logo -->
+        <a href="#" class="brand-link">
+            <span class="brand-text font-weight-light text-center d-block"><b>Admin</b> Quản Lý</span>
+        </a>
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <!-- Sidebar Menu -->
+            <nav class="mt-2">
+                <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                    <li class="nav-item">
+                        <a href="#" class="nav-link active">
+                            <i class="nav-icon fas fa-users"></i>
+                            <p>Quản lý Sinh Viên</p>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </aside>
+
+    <!-- Content Wrapper. Contains page content -->
+    <div class="content-wrapper">
+        <!-- Content Header (Page header) -->
+        <section class="content-header">
+            <div class="container-fluid">
+                <div class="row mb-2">
+                    <div class="col-sm-6">
+                        <h1>Danh sách Sinh Viên</h1>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main content -->
+        <section class="content">
+            <div class="container-fluid">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <button class="btn btn-success" onclick="moFormThemMoi()">
+                            <i class="fas fa-plus"></i> Thêm Sinh Viên Mới
+                        </button>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="input-group">
+                            <input type="text" id="searchInput" class="form-control" placeholder="Nhập tên sinh viên cần tìm...">
+                            <div class="input-group-append">
+                                <button class="btn btn-primary" onclick="timKiemSinhVien()"><i class="fas fa-search"></i> Tìm</button>
+                                <button class="btn btn-default" onclick="taiDanhSachSinhVien()"><i class="fas fa-sync"></i> Hủy</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-12">
+                        <div class="card card-primary card-outline">
+                            <div class="card-body table-responsive p-0">
+                                <table class="table table-hover text-nowrap table-bordered">
+                                    <thead>
+                                        <tr>
+                                            <th>ID</th>
+                                            <th>Họ và Tên</th>
+                                            <th>Tuổi</th>
+                                            <th>Lớp</th>
+                                            <th style="width: 150px;">Thao tác</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="tableBody">
+                                        <!-- Dữ liệu JS sẽ render vào đây -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer class="main-footer">
+        <strong>Copyright &copy; 2026.</strong> All rights reserved.
+    </footer>
+</div>
+
+<!-- MODAL THÊM/SỬA SINH VIÊN -->
+<div class="modal fade" id="modalSinhVien" tabindex="-1" role="dialog" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title" id="modalTitle">Thêm Mới Sinh Viên</h5>
+                <button type="button" class="close text-white" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <form id="sinhVienForm" onsubmit="luuSinhVien(event)">
+                <div class="modal-body">
+                    <input type="hidden" id="svId">
+                    <div class="form-group">
+                        <label>Họ và Tên</label>
+                        <input type="text" class="form-control" id="svTen" required placeholder="Nhập tên...">
+                    </div>
+                    <div class="form-group">
+                        <label>Tuổi</label>
+                        <input type="number" class="form-control" id="svTuoi" required placeholder="Nhập tuổi...">
+                    </div>
+                    <div class="form-group">
+                        <label>Lớp</label>
+                        <input type="text" class="form-control" id="svLop" required placeholder="Nhập lớp...">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Đóng</button>
+                    <button type="submit" class="btn btn-primary">Lưu thông tin</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<!-- jQuery -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Bootstrap 4 -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- AdminLTE App -->
+<script src="https://cdn.jsdelivr.net/npm/admin-lte@3.2/dist/js/adminlte.min.js"></script>
+
+<!-- SCRIPTS GỌI API -->
+<script>
+    const API_URL = 'http://localhost:8080/api/sinhvien';
+
+    // Chạy ngay khi load trang
+    $(document).ready(function() {
+        taiDanhSachSinhVien();
+    });
+
+    // 1. LẤY DANH SÁCH (Get All)
+    function taiDanhSachSinhVien() {
+        $('#searchInput').val(''); // Xóa ô tìm kiếm
+        fetch(API_URL)
+            .then(res => res.json())
+            .then(data => renderTable(data))
+            .catch(err => console.error("Lỗi:", err));
+    }
+
+    // 2. RENDER BẢNG DỮ LIỆU
+    function renderTable(data) {
+        let html = '';
+        data.forEach(sv => {
+            html += `
+                <tr>
+                    <td>${sv.id}</td>
+                    <td>${sv.ten}</td>
+                    <td>${sv.tuoi}</td>
+                    <td>${sv.lop}</td>
+                    <td class="action-btns">
+                        <button class="btn btn-sm btn-info" onclick="moFormSua(${sv.id})">
+                            <i class="fas fa-edit"></i> Sửa
+                        </button>
+                        <button class="btn btn-sm btn-danger" onclick="xoaSinhVien(${sv.id})">
+                            <i class="fas fa-trash"></i> Xóa
+                        </button>
+                    </td>
+                </tr>
+            `;
+        });
+        $('#tableBody').html(html);
+    }
+
+    // 3. XÓA SINH VIÊN (POST /delete/{id})
+    function xoaSinhVien(id) {
+        if(confirm("Bạn có chắc chắn muốn xóa sinh viên ID: " + id + "?")) {
+            fetch(`${API_URL}/delete/${id}`, { method: 'POST' })
+                .then(() => taiDanhSachSinhVien())
+                .catch(err => console.error("Lỗi xóa:", err));
+        }
+    }
+
+    // 4. TÌM KIẾM THEO TÊN (GET /search?ten=)
+    function timKiemSinhVien() {
+        let ten = $('#searchInput').val().trim();
+        if(!ten) {
+            taiDanhSachSinhVien();
+            return;
+        }
+        fetch(`${API_URL}/search?ten=${encodeURIComponent(ten)}`)
+            .then(res => res.json())
+            .then(data => renderTable(data))
+            .catch(err => console.error("Lỗi tìm kiếm:", err));
+    }
+
+    // 5. MỞ MODAL THÊM MỚI
+    function moFormThemMoi() {
+        $('#sinhVienForm')[0].reset();
+        $('#svId').val('');
+        $('#modalTitle').text('Thêm Mới Sinh Viên');
+        $('#modalSinhVien').modal('show');
+    }
+
+    // 6. MỞ MODAL SỬA & LẤY DỮ LIỆU (GET /{id})
+    function moFormSua(id) {
+        fetch(`${API_URL}/${id}`)
+            .then(res => res.json())
+            .then(sv => {
+                $('#svId').val(sv.id);
+                $('#svTen').val(sv.ten);
+                $('#svTuoi').val(sv.tuoi);
+                $('#svLop').val(sv.lop);
+                
+                $('#modalTitle').text('Cập Nhật Sinh Viên (ID: ' + sv.id + ')');
+                $('#modalSinhVien').modal('show');
+            })
+            .catch(err => console.error("Lỗi lấy thông tin:", err));
+    }
+
+    // 7. LƯU (THÊM HOẶC CẬP NHẬT)
+    function luuSinhVien(e) {
+        e.preventDefault();
+        
+        const id = $('#svId').val();
+        const data = {
+            ten: $('#svTen').val(),
+            tuoi: parseInt($('#svTuoi').val()),
+            lop: $('#svLop').val()
+        };
+
+        let url = API_URL; // Mặc định là Thêm mới (POST /api/sinhvien)
+        
+        if(id) {
+            // Nếu có ID -> Cập nhật (POST /api/sinhvien/update/{id})
+            url = `${API_URL}/update/${id}`;
+        }
+
+        fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(data)
+        })
+        .then(() => {
+            $('#modalSinhVien').modal('hide'); // Đóng modal
+            taiDanhSachSinhVien(); // Refresh bảng
+        })
+        .catch(err => console.error("Lỗi lưu:", err));
+    }
+</script>
+</body>
+</html>
